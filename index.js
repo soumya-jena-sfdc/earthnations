@@ -11,4 +11,11 @@ express()
   .set('view engine', 'ejs')
   .get('/', (req, res) => res.render('pages/index'))
   .get('/all', (req, res) => res.send(all))
-  .listen(PORT, () => console.log(`Listening on ${ PORT }`))
+  .get('/name/:name', (req, res) => {
+    let filtered = all.filter(collection => {
+      return collection.name.common.indexOf(req.params.name) > -1;
+    });
+    res.json(filtered);
+  }
+  )
+  .listen(PORT, () => console.log(`Listening on ${PORT}`))
