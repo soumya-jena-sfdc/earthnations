@@ -1,23 +1,39 @@
-# node-js-getting-started
+# RestNation
 
-A barebones Node.js app using [Express 4](http://expressjs.com/).
+A small [Express 4](http://expressjs.com/) app that serves country/region data (the same structure as the sample at [`/all`](https://restnation-47b53e1ec557.herokuapp.com/all) on the original Heroku deployment).
 
-This application supports the [Getting Started on Heroku with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs) article - check it out.
+**API**
+
+- `GET /` — HTML landing page (Heroku getting-started template)
+- `GET /all` — JSON array of all records (from `views/pages/all.json`)
+- `GET /name/:name` — JSON array of entries whose `name.common` contains the substring `:name` (case-sensitive, same as the reference app)
+
+This project also works with the [Getting Started on Heroku with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs) article.
 
 ## Running Locally
 
 Make sure you have [Node.js](http://nodejs.org/) and the [Heroku CLI](https://cli.heroku.com/) installed.
 
 ```sh
-$ git clone https://github.com/heroku/node-js-getting-started.git # or clone your own fork
-$ cd node-js-getting-started
+$ cd restnations   # or your clone directory
 $ npm install
 $ npm start
 ```
 
-Your app should now be running on [localhost:5000](http://localhost:5000/).
+Your app should now be running on [localhost:5001](http://localhost:5001/) (or the `PORT` you set). Try [http://localhost:5001/all](http://localhost:5001/all).
 
-## Deploying to Heroku
+## Deploying to Heroku (your own app, full access)
+
+**Full access** on Heroku means you are the [app owner](https://devcenter.heroku.com/articles/collaboration) (or a collaborator with the permissions you need). Create a new app under *your* Salesforce [Heroku account](https://id.heroku.com/login) and push this repo; you will own billing, config vars, and collaborators.
+
+1. [Install the Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli) and run `heroku login`.
+2. From this directory: `heroku create your-app-name` (or create an empty app in the [dashboard](https://dashboard.heroku.com/) and note its name).
+3. `git push heroku main` (or `master`, matching your default branch).
+4. `heroku open` and visit `/all` to verify.
+
+To use a Git remote name other than `heroku`, run: `heroku git:remote -a your-app-name` after login.
+
+## Deploying to Heroku (original tutorial notes)
 
 Using resources for this example app counts towards your usage. [Delete your app](https://devcenter.heroku.com/articles/heroku-cli-commands#heroku-apps-destroy) and [database](https://devcenter.heroku.com/articles/heroku-postgresql#removing-the-add-on) as soon as you are done experimenting to control costs.
 

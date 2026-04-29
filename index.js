@@ -10,7 +10,7 @@ express()
   .set('views', path.join(__dirname, 'views'))
   .set('view engine', 'ejs')
   .get('/', (req, res) => res.render('pages/index'))
-  .get('/all', (req, res) => res.send(all))
+  .get('/all', (req, res) => res.json(all))
   .get('/name/:name', (req, res) => {
     let filtered = all.filter(collection => {
       return collection.name.common.indexOf(req.params.name) > -1;

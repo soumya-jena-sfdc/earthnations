@@ -1,9 +1,9 @@
 {
-  "name": "node-js-getting-started",
+  "name": "restnation",
   "version": "0.3.0",
-  "description": "A sample Node.js app using Express 4",
+  "description": "RestNation API: country/region data served on Express for Heroku",
   "engines": {
-    "node": "18.x || 16.x"
+    "node": "20.x"
   },
   "main": "index.js",
   "scripts": {
@@ -25,7 +25,8 @@
   "keywords": [
     "node",
     "heroku",
-    "express"
+    "express",
+    "restnation"
   ],
   "license": "MIT"
 }
