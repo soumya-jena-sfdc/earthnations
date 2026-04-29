@@ -31,6 +31,11 @@ Your app should now be running on [localhost:5001](http://localhost:5001/) (or t
 3. `git push heroku main` (or `master`, matching your default branch).
 4. `heroku open` and visit `/all` to verify.
 
+**Script (uses a dedicated remote so your existing `heroku` remotes are unchanged):** after `heroku login`, from the repo root run one of:
+
+- `bash scripts/deploy-heroku.sh your-unique-app-name` (works without changing permissions), or
+- `chmod +x scripts/deploy-heroku.sh` once, then `./scripts/deploy-heroku.sh your-unique-app-name`
+
 To use a Git remote name other than `heroku`, run: `heroku git:remote -a your-app-name` after login.
 
 ## Deploying to Heroku (original tutorial notes)

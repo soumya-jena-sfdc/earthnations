@@ -1,3 +1,6 @@
+# Local Heroku CLI tarball (if extracted here)
+.heroku-cli/
+
 # Node build artifacts
 node_modules
 npm-debug.log
